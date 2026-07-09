@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bucket_list.exe</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="desktop">
+
+  <!-- Overlay CRT: líneas de scan -->
+  <div class="crt" aria-hidden="true"></div>
+
+  <!-- Área de ventanas (flex-centered) -->
+  <div class="win-area">
+
+    <!-- Ventana principal -->
+    <main class="win win-main">
+      <div class="win-title" id="winTitle">
+        <span class="win-icon">💾</span>
+        <span class="win-title-text" id="titleText">bucket_list.exe — GENERADOR DE MISIONES</span>
+        <div class="win-btns">
+          <button class="wbtn" tabindex="-1" aria-hidden="true">_</button>
+          <button class="wbtn" tabindex="-1" aria-hidden="true">□</button>
+          <button class="wbtn" tabindex="-1" aria-hidden="true">✕</button>
+        </div>
+      </div>
+      <div class="win-menubar" aria-hidden="true">
+        <span>File</span><span>Edit</span><span>View</span><span>Help</span>
+      </div>
+      <div class="win-body">
+        <div class="field-label" id="resultLabel">AWAITING INPUT</div>
+        <div class="mission-box" aria-live="polite">
+          <p id="missionText">Pulsa el botón para recibir tu misión.</p>
+        </div>
+        <div class="btn-row">
+          <button class="win-btn-action" id="rollBtn">
+            <span id="btnText">GENERATE MISSION</span>
+          </button>
+          <button class="win-btn-icon" id="muteBtn" title="Silenciar">🔊</button>
+        </div>
+        <section id="cooldown" class="cooldown" hidden>
+          <div class="cooldown-row">
+            <span class="field-label">PRÓXIMA MISIÓN EN:</span>
+            <span id="timer" class="timer">60:00</span>
+          </div>
+          <div class="pb-track"><div class="pb-fill" id="barFill" style="width:100%"></div></div>
+        </section>
+      </div>
+      <div class="win-statusbar">
+        <div class="status-cell" id="statusText">Ready</div>
+        <div class="status-cell status-right">✦ v1.0</div>
+      </div>
+    </main>
+
+  </div><!-- /win-area -->
+
+  <!-- Taskbar -->
+  <div class="taskbar">
+    <button class="start-btn">
+      <span class="win-logo">⊞</span> Start
+    </button>
+    <div class="tb-sep"></div>
+    <div class="tb-item tb-item--active">💾 bucket_list.exe</div>
+    <div class="tb-clock" id="clock">00:00</div>
+  </div>
+
+</div><!-- /desktop -->
+
+<script src="bucketlist.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

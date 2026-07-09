@@ -1,0 +1,368 @@
+/* =====================================================
+   BUCKET LIST · Windows 95/98 + Y2K + Bliss
+   ===================================================== */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+button { cursor: pointer; font-family: inherit; }
+html, body { height: 100%; overflow: hidden; }
+
+/* ---- Variables Win95 ---- */
+:root {
+  --w-face:    #d4d0c8;
+  --w-light:   #ffffff;
+  --w-light2:  #e8e4dc;
+  --w-mid:     #b0aca4;
+  --w-shadow:  #808080;
+  --w-dark:    #404040;
+  --w-bar:     #000a82;
+  --w-bar2:    #1166cc;
+  --w-bar-off: #7a7a7a;
+  --w-bar-off2:#aaaaaa;
+  --w-text:    #000000;
+  --w-title:   #ffffff;
+  --w-navy:    #000080;
+  --w-sel:     #000080;
+}
+
+/* =====================================================
+   DESKTOP / FONDO BLISS
+   ===================================================== */
+.desktop {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 40px; /* taskbar */
+  background: url('bliss.jpg') center center / cover no-repeat;
+}
+
+/* =====================================================
+   CRT SCAN LINES
+   ===================================================== */
+.crt {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px, transparent 1px,
+    rgba(0,0,0,.045) 1px, rgba(0,0,0,.045) 2px
+  );
+}
+
+/* =====================================================
+   WIN-AREA (centrado)
+   ===================================================== */
+.win-area {
+  position: relative;
+  z-index: 10;
+  /* el tamaño lo define la ventana principal */
+}
+
+/* =====================================================
+   BASE VENTANA Win95
+   ===================================================== */
+.win {
+  background: var(--w-face);
+  border: 2px solid;
+  border-color: var(--w-light) var(--w-dark) var(--w-dark) var(--w-light);
+  box-shadow:
+    inset 1px 1px 0 var(--w-light2),
+    inset -1px -1px 0 var(--w-shadow),
+    3px 3px 0 rgba(0,0,0,.35);
+  font-family: "MS Sans Serif", "Tahoma", "Verdana", system-ui, sans-serif;
+  font-size: 11px;
+  color: var(--w-text);
+}
+
+/* Barra de título */
+.win-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 4px;
+  background: linear-gradient(to right, var(--w-bar), var(--w-bar2));
+  color: var(--w-title);
+  font-weight: bold;
+  font-size: 11px;
+  user-select: none;
+  min-height: 22px;
+}
+.win-title--inactive {
+  background: linear-gradient(to right, var(--w-bar-off), var(--w-bar-off2));
+}
+.win-icon { font-size: 13px; line-height: 1; flex-shrink: 0; }
+.win-title-text { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+.win-btns { display: flex; gap: 2px; margin-left: 2px; }
+
+/* Botones de ventana (los tres cuadraditos) */
+.wbtn {
+  width: 16px; height: 14px;
+  background: var(--w-face);
+  border: 1px solid;
+  border-color: var(--w-light) var(--w-dark) var(--w-dark) var(--w-light);
+  box-shadow: inset 1px 1px 0 var(--w-light2), inset -1px -1px 0 var(--w-shadow);
+  font-size: 8px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; color: var(--w-text);
+}
+.wbtn:active {
+  border-color: var(--w-dark) var(--w-light) var(--w-light) var(--w-dark);
+  box-shadow: inset -1px -1px 0 var(--w-light2), inset 1px 1px 0 var(--w-shadow);
+}
+
+/* Barra de menú */
+.win-menubar {
+  display: flex;
+  padding: 1px 4px;
+  border-bottom: 1px solid var(--w-shadow);
+  font-size: 11px;
+  gap: 0;
+}
+.win-menubar span {
+  padding: 2px 6px;
+  cursor: default;
+}
+.win-menubar span:hover {
+  background: var(--w-sel);
+  color: #fff;
+}
+
+/* Cuerpo */
+.win-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.win-body--sm { padding: 8px 10px; }
+
+/* Barra de estado */
+.win-statusbar {
+  display: flex;
+  border-top: 1px solid var(--w-shadow);
+}
+.status-cell {
+  padding: 2px 6px;
+  font-size: 10px;
+  color: #333;
+  flex: 1;
+  border-right: 1px solid var(--w-shadow);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.status-right { flex: 0 0 auto; border-right: none; border-left: 1px solid var(--w-light); }
+
+/* =====================================================
+   VENTANA PRINCIPAL
+   ===================================================== */
+.win-main {
+  position: relative;
+  z-index: 5;
+  width: clamp(310px, 88vw, 450px);
+}
+
+/* Etiqueta de campo (label gris pequeño) */
+.field-label {
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: .4px;
+  color: var(--w-text);
+  margin-bottom: 2px;
+}
+
+/* Caja de misión (input sunken) */
+.mission-box {
+  background: white;
+  border: 2px solid;
+  border-color: var(--w-shadow) var(--w-light2) var(--w-light2) var(--w-shadow);
+  box-shadow: inset 1px 1px 0 var(--w-dark), inset -1px -1px 0 var(--w-light);
+  padding: 10px 12px;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+}
+.mission-box p {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--w-text);
+}
+.mission-box p.result-active {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--w-navy);
+}
+
+/* Fila de botones */
+.btn-row { display: flex; gap: 6px; }
+
+/* Botón principal Win95 */
+.win-btn-action {
+  flex: 1;
+  padding: 3px 14px;
+  min-height: 23px;
+  background: var(--w-face);
+  border: 2px solid;
+  border-color: var(--w-light) var(--w-dark) var(--w-dark) var(--w-light);
+  box-shadow: inset 1px 1px 0 var(--w-light2), inset -1px -1px 0 var(--w-shadow);
+  font-family: "MS Sans Serif", "Tahoma", "Verdana", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: .3px;
+  color: var(--w-text);
+  outline: 1px dotted transparent;
+  outline-offset: -4px;
+}
+.win-btn-action:focus-visible { outline-color: var(--w-text); }
+.win-btn-action:active:not(:disabled) {
+  border-color: var(--w-dark) var(--w-light) var(--w-light) var(--w-dark);
+  box-shadow: inset -1px -1px 0 var(--w-light2), inset 1px 1px 0 var(--w-shadow);
+  padding-top: 4px; padding-left: 15px;
+}
+.win-btn-action:disabled {
+  color: var(--w-shadow);
+  text-shadow: 1px 1px 0 var(--w-light);
+}
+
+/* Botón icono (mute) */
+.win-btn-icon {
+  padding: 2px 9px;
+  min-height: 23px;
+  background: var(--w-face);
+  border: 2px solid;
+  border-color: var(--w-light) var(--w-dark) var(--w-dark) var(--w-light);
+  box-shadow: inset 1px 1px 0 var(--w-light2), inset -1px -1px 0 var(--w-shadow);
+  font-size: 13px;
+}
+.win-btn-icon:active {
+  border-color: var(--w-dark) var(--w-light) var(--w-light) var(--w-dark);
+  box-shadow: inset -1px -1px 0 var(--w-light2), inset 1px 1px 0 var(--w-shadow);
+}
+
+/* =====================================================
+   COOLDOWN / TIMER
+   ===================================================== */
+.cooldown { display: flex; flex-direction: column; gap: 5px; }
+.cooldown-row { display: flex; align-items: baseline; justify-content: space-between; }
+.timer {
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--w-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Barra de progreso Win95 (bloques azules) */
+.pb-track {
+  height: 16px;
+  background: white;
+  border: 2px solid;
+  border-color: var(--w-shadow) var(--w-light2) var(--w-light2) var(--w-shadow);
+  box-shadow: inset 1px 1px 0 var(--w-dark);
+  overflow: hidden;
+}
+.pb-fill {
+  height: 100%;
+  background: repeating-linear-gradient(
+    to right,
+    var(--w-navy) 0px, var(--w-navy) 10px,
+    transparent 10px, transparent 12px
+  );
+  transition: width .3s linear;
+}
+
+/* =====================================================
+   TASKBAR
+   ===================================================== */
+.taskbar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 40px;
+  background: var(--w-face);
+  border-top: 2px solid;
+  border-color: var(--w-light) var(--w-dark) var(--w-dark) var(--w-light);
+  box-shadow: inset 0 2px 0 var(--w-light2);
+  display: flex;
+  align-items: center;
+  padding: 4px 4px;
+  gap: 4px;
+  z-index: 20;
+}
+
+.start-btn {
+  display: flex; align-items: center; gap: 5px;
+  padding: 3px 10px;
+  height: 28px;
+  background: var(--w-face);
+  border: 2px solid;
+  border-color: var(--w-light) var(--w-dark) var(--w-dark) var(--w-light);
+  box-shadow: inset 1px 1px 0 var(--w-light2), inset -1px -1px 0 var(--w-shadow);
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--w-text);
+}
+.start-btn:active {
+  border-color: var(--w-dark) var(--w-light) var(--w-light) var(--w-dark);
+  box-shadow: inset -1px -1px 0 var(--w-light2), inset 1px 1px 0 var(--w-shadow);
+}
+.win-logo { font-size: 16px; line-height: 1; }
+
+.tb-sep {
+  width: 2px; height: 28px;
+  border-left: 1px solid var(--w-shadow);
+  border-right: 1px solid var(--w-light);
+  margin: 0 2px;
+}
+
+.tb-item {
+  display: flex; align-items: center;
+  padding: 3px 8px;
+  height: 28px;
+  min-width: 120px;
+  font-size: 11px;
+  background: var(--w-face);
+  border: 2px solid;
+  border-color: var(--w-light) var(--w-dark) var(--w-dark) var(--w-light);
+  box-shadow: inset 1px 1px 0 var(--w-light2), inset -1px -1px 0 var(--w-shadow);
+  user-select: none;
+}
+.tb-item--active {
+  border-color: var(--w-dark) var(--w-light) var(--w-light) var(--w-dark);
+  box-shadow: inset -1px -1px 0 var(--w-light2), inset 1px 1px 0 var(--w-shadow);
+  /* patrón rayado sutil como Win95 */
+  background: repeating-linear-gradient(
+    135deg,
+    var(--w-face) 0px, var(--w-face) 1px,
+    var(--w-light2) 1px, var(--w-light2) 2px
+  );
+}
+
+.tb-clock {
+  margin-left: auto;
+  padding: 3px 8px;
+  height: 28px;
+  min-width: 52px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  border: 1px solid;
+  border-color: var(--w-shadow) var(--w-light) var(--w-light) var(--w-shadow);
+  font-variant-numeric: tabular-nums;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 480px) {
+  .win-main { width: calc(100vw - 14px); }
+  .tb-item  { min-width: 0; flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt { display: none; }
+}
